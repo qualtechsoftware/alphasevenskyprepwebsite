@@ -2,25 +2,100 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  /* Logo-forward navy (Oxford-style) — not saturated UI blue */
+  --navy: #002147;
+  --foreground: #002147;
+  /* Hero depth: near-black navy → logo navy → soft lift (still navy) */
+  --royal-deep: #001228;
+  --royal: #002147;
+  --royal-light: #0f2844;
+  --brand-blue: #002147;
+  /* Logo sky / cool accents */
+  --sky-brand: #5ba4b5;
+  --logo-sky: #87ceeb;
+  --teal-brand: #5ba4b5;
+  --teal-dark: #4a8f9f;
+  --gold: #e8c547;
+  --muted: #64748b;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-navy: var(--navy);
+  --color-royal: var(--royal);
+  --color-royal-deep: var(--royal-deep);
+  --color-royal-light: var(--royal-light);
+  --color-brand-blue: var(--brand-blue);
+  --color-sky-brand: var(--sky-brand);
+  --color-teal-brand: var(--teal-brand);
+  --color-teal-dark: var(--teal-dark);
+  --color-logo-sky: var(--logo-sky);
+  --color-gold: var(--gold);
+  --color-muted: var(--muted);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+/* Hero program tiles */
+@keyframes hero-tile-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.75rem) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes hero-tile-icon-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes hero-tile-tag-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.35rem) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.hero-tile {
+  opacity: 0;
+  animation: hero-tile-in 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-tile-icon-float {
+  animation: hero-tile-icon-float 4.25s ease-in-out infinite;
+}
+
+.hero-tile-tag {
+  opacity: 0;
+  animation: hero-tile-tag-in 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-tile,
+  .hero-tile-icon-float,
+  .hero-tile-tag {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
